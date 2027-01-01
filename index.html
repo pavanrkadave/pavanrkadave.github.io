@@ -3,206 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pavan Hegde — Go & Distributed Systems Engineer</title>
-<meta name="description" content="Software engineer building resilient Go services, IoT telemetry pipelines and cloud infrastructure. Based in Bamberg, Germany.">
-<meta name="theme-color" content="#0b0b0c">
-<meta property="og:title" content="Pavan Hegde — Go & Distributed Systems Engineer">
-<meta property="og:description" content="I build backend systems that don't fall over.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0c'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' font-family='monospace' font-weight='700' fill='%23ffb020'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Pavan Hegde</title>
+<meta name="claude:search" content="Personal portfolio of Pavan Hegde, software engineer. A colourful one-page site: a playable message network where you take services down and watch traffic reroute, then illustrated work experience, skills, education and contact links.">
+<meta name="description" content="Pavan Hegde, software engineer in Bamberg, Germany. Distributed services in Go, IoT telemetry pipelines and AWS infrastructure.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pavan Hegde, software engineer">
+<meta property="og:description" content="Distributed services in Go, IoT telemetry pipelines and AWS infrastructure.">
+<meta property="og:url" content="https://pavanrkadave.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b44ff'/%3E%3Ccircle cx='21' cy='21' r='10' fill='%23ff7d5c'/%3E%3Crect x='34' y='11' width='20' height='20' rx='5' fill='%23ffcd3f'/%3E%3Crect x='24' y='35' width='17' height='17' rx='4' transform='rotate(45 32.500 43.500)' fill='%23ffb3dd'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<a class="skip" href="#work">Skip to work</a>
 
-<header class="nav">
-  <a href="#top" class="logo">pavan<span>.</span>dev</a>
-  <nav>
+<header>
+  <a class="name" href="#top">Pavan Hegde</a>
+  <nav aria-label="Sections">
     <a href="#work">Work</a>
-    <a href="#systems">Systems</a>
-    <a href="#stack">Stack</a>
-    <a href="#research">Research</a>
-    <a href="#contact" class="pill">Contact</a>
+    <a href="#skills">Skills</a>
+    <a class="wide" href="#education">Education</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <p class="eyebrow mono"><span class="dot"></span> Software Engineer @ Lion5 · Bamberg, Germany</p>
-    <h1>I build backend systems<br>that <em>don't fall over.</em></h1>
-    <p class="lead">Go · Distributed Systems · Cloud Infrastructure. I write the services, then I ship and secure them: from MQTT telemetry on the edge to Terraform-managed AWS.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">See my work</a>
-      <a class="btn" href="mailto:pavanrkadave@gmail.com">Say hello</a>
-    </div>
-
-    <div class="term" aria-label="Terminal animation">
-      <div class="term-bar"><i></i><i></i><i></i><span class="mono">~/lion5/telemetry</span></div>
-      <pre class="mono" id="term" data-lines='[
-        "$ go test ./... -race -cover",
-        "ok   ingest/mqtt     0.412s  coverage: 93.1%",
-        "ok   ingest/opcua    0.388s  coverage: 91.7%",
-        "ok   pipeline        0.521s  coverage: 90.4%",
-        "$ ./deploy --zero-downtime",
-        "✔ rolled out 12/12 nodes · 0 panics · 0 dropped messages"
-      ]'></pre>
-    </div>
-  </section>
-
-  <section class="metrics reveal">
-    <div><b data-count="90" data-prefix=">" data-suffix="%">&gt;90%</b><span>test coverage, sustained via TDD</span></div>
-    <div><b data-count="40" data-suffix="%">40%</b><span>fewer manual tax-workflow cycles</span></div>
-    <div><b>EC2 → Fargate</b><span>core workloads migrated at BMW</span></div>
-    <div><b data-count="0">0</b><span>static credentials left in the pipeline</span></div>
-  </section>
-
-  <section id="work" class="reveal">
-    <h2><span class="mono">01</span> Experience</h2>
-    <div class="timeline">
-
-      <details class="job" open>
-        <summary>
-          <div><span class="when mono">Sep 2025 — Present</span>
-          <h3>Lion5 GmbH <small>Software Engineer · Go & Distributed Systems</small></h3>
-          <p class="hl">High-throughput Go services running on edge and server, with strict memory budgets and zero runtime panics.</p></div>
-          <span class="chev"></span>
-        </summary>
-        <ul>
-          <li>Engineered concurrent distributed services in <b>Go 1.26</b> across edge and server infrastructure, enforcing memory budgets and fault tolerance.</li>
-          <li>Built telemetry and messaging pipelines for IoT devices over <b>HTTP, MQTT and OPC-UA</b> with deterministic, low-latency ingestion.</li>
-          <li>Automated validation and integration suites in <b>Python and Bash</b>, following Clean Architecture and idiomatic Go.</li>
-          <li>Sustained <b>&gt;90% coverage</b> through TDD and established zero-downtime release practices.</li>
-        </ul>
-      </details>
-
-      <details class="job">
-        <summary>
-          <div><span class="when mono">Jul 2023 — Jul 2025</span>
-          <h3>BMW Group <small>Software & Cloud Engineer · Munich</small></h3>
-          <p class="hl">Moved the HV Battery analytics platform to ECS Fargate and locked it down with least-privilege IAM.</p></div>
-          <span class="chev"></span>
-        </summary>
-        <ul>
-          <li>Ran cloud infrastructure for the High-Voltage Storage data analytics platform on <b>AWS</b>, migrating workloads from EC2 to <b>ECS Fargate</b> for scale and cost efficiency.</li>
-          <li>Maintained modular <b>Terraform</b> across environments: VPC, S3, ALB and IAM.</li>
-          <li>Built <b>GitHub Actions</b> CI/CD with unit tests, <b>SonarQube</b> quality gates and <b>Checkov</b> IaC scanning.</li>
-          <li>Hardened data access with <b>ALB OIDC</b> auth and fine-grained IAM, eliminating static credentials.</li>
-        </ul>
-      </details>
-
-      <details class="job">
-        <summary>
-          <div><span class="when mono">Nov 2020 — Apr 2022</span>
-          <h3>Grant Thornton LLP <small>Associate Consultant · Backend · Bangalore</small></h3>
-          <p class="hl">OCR-driven backend that cut manual tax workflow cycles by 40%.</p></div>
-          <span class="chev"></span>
-        </summary>
-        <ul>
-          <li>Delivered scalable backend services in <b>Java and Spring Boot</b> with Tesseract OCR to automate structured data extraction.</li>
-          <li>Built resilient REST APIs, asynchronous document job queues and optimised SQL persistence for regulatory compliance data.</li>
-        </ul>
-      </details>
-
-      <details class="job">
-        <summary>
-          <div><span class="when mono">Jul 2019 — Nov 2020</span>
-          <h3>eeze.ai <small>Software Engineer · Full-Stack / Backend · Bangalore</small></h3>
-          <p class="hl">Designed the Document Hub: one storage abstraction over bank infrastructure, cloud and SharePoint.</p></div>
-          <span class="chev"></span>
-        </summary>
-        <ul>
-          <li>Built the <b>Document Hub</b> abstraction layer across local bank infrastructure, cloud storage and SharePoint APIs for automated lending.</li>
-          <li>Integrated decisioning engines and identity verification via fault-tolerant REST APIs.</li>
-          <li>Shipped reactive inspection UIs in <b>TypeScript and Angular</b> for real-time status and batch migrations.</li>
-        </ul>
-      </details>
-    </div>
-  </section>
-
-  <section id="systems" class="reveal">
-    <h2><span class="mono">02</span> Systems I've built</h2>
-    <div class="cards">
-
-      <article class="card">
-        <h3>Edge telemetry pipeline</h3>
-        <svg viewBox="0 0 320 120" role="img" aria-label="Devices send over MQTT, OPC-UA and HTTP into a Go ingest service, then to storage">
-          <g class="n"><rect x="6" y="10" width="78" height="26" rx="6"/><text x="45" y="27">MQTT</text>
-          <rect x="6" y="47" width="78" height="26" rx="6"/><text x="45" y="64">OPC-UA</text>
-          <rect x="6" y="84" width="78" height="26" rx="6"/><text x="45" y="101">HTTP</text></g>
-          <g class="l"><path d="M84 23 C120 23 120 60 150 60"/><path d="M84 60 H150"/><path d="M84 97 C120 97 120 60 150 60"/><path d="M230 60 H250"/></g>
-          <g class="n hot"><rect x="150" y="38" width="80" height="44" rx="8"/><text x="190" y="57">Go ingest</text><text x="190" y="72" class="s">bounded mem</text></g>
-          <g class="n"><rect x="250" y="44" width="64" height="32" rx="6"/><text x="282" y="64">Sink</text></g>
-        </svg>
-        <p>Deterministic, low-latency ingestion from heterogeneous IoT devices with strict memory budgets.</p>
-        <div class="tags mono"><span>Go</span><span>MQTT</span><span>OPC-UA</span></div>
-      </article>
-
-      <article class="card">
-        <h3>HV battery analytics platform</h3>
-        <svg viewBox="0 0 320 120" role="img" aria-label="GitHub Actions deploys Terraform-managed ALB with OIDC to ECS Fargate and S3">
-          <g class="n"><rect x="6" y="44" width="70" height="32" rx="6"/><text x="41" y="64">GH Actions</text></g>
-          <g class="l"><path d="M76 60 H106"/><path d="M186 60 H206"/><path d="M206 60 C226 60 226 28 244 28"/><path d="M206 60 C226 60 226 92 244 92"/></g>
-          <g class="n hot"><rect x="106" y="38" width="80" height="44" rx="8"/><text x="146" y="57">ALB + OIDC</text><text x="146" y="72" class="s">IAM least-priv</text></g>
-          <g class="n"><rect x="244" y="12" width="70" height="32" rx="6"/><text x="279" y="32">Fargate</text>
-          <rect x="244" y="76" width="70" height="32" rx="6"/><text x="279" y="96">S3</text></g>
-        </svg>
-        <p>EC2 → ECS Fargate, provisioned with Terraform and gated by SonarQube and Checkov.</p>
-        <div class="tags mono"><span>AWS</span><span>Terraform</span><span>Checkov</span></div>
-      </article>
-
-      <article class="card">
-        <h3>Document Hub</h3>
-        <svg viewBox="0 0 320 120" role="img" aria-label="One storage abstraction over bank infrastructure, cloud storage and SharePoint">
-          <g class="n hot"><rect x="6" y="38" width="86" height="44" rx="8"/><text x="49" y="57">Document</text><text x="49" y="72">Hub API</text></g>
-          <g class="l"><path d="M92 60 C130 60 130 23 170 23"/><path d="M92 60 H170"/><path d="M92 60 C130 60 130 97 170 97"/></g>
-          <g class="n"><rect x="170" y="10" width="144" height="26" rx="6"/><text x="242" y="27">Bank on-prem</text>
-          <rect x="170" y="47" width="144" height="26" rx="6"/><text x="242" y="64">Cloud storage</text>
-          <rect x="170" y="84" width="144" height="26" rx="6"/><text x="242" y="101">SharePoint</text></g>
-        </svg>
-        <p>A single abstraction so lending workflows never care where a document actually lives.</p>
-        <div class="tags mono"><span>REST</span><span>TypeScript</span><span>Angular</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="stack" class="reveal">
-    <h2><span class="mono">03</span> Stack</h2>
-    <div class="stack">
-      <div><h4 class="mono">Languages</h4><p>Go · Python · Java (Spring Boot) · TypeScript · SQL · Bash</p></div>
-      <div><h4 class="mono">Cloud & DevOps</h4><p>AWS (ECS Fargate, Lambda, S3, IAM, VPC, CloudWatch) · Terraform · Docker · GitHub Actions · Linux</p></div>
-      <div><h4 class="mono">Distributed systems</h4><p>Data ingestion pipelines · REST · gRPC · MQTT · OPC-UA · Spark & MapReduce concepts</p></div>
-      <div><h4 class="mono">Quality & governance</h4><p>TDD · Clean Architecture · SonarQube · Checkov · SOPS · Vault · IAM least privilege</p></div>
-    </div>
-  </section>
-
-  <section id="research" class="reveal">
-    <h2><span class="mono">04</span> Research & education</h2>
-    <div class="research">
-      <div>
-        <span class="when mono">Sep 2024 — Mar 2025 · M.Sc. Thesis</span>
-        <h3>Self-Adaptive Security in Cloud-Native Applications</h3>
-        <p>Researched automated policy enforcement for cloud-native platforms and built Python container-runtime monitoring prototypes that dynamically mitigate anomalous zero-day attack vectors.</p>
+    <div class="wrap intro">
+      <h1><span><i>I build systems</i></span> <span><i>that keep running</i></span></h1>
+      <div class="lead">
+        <p>I’m Pavan, a software engineer in Bamberg, Germany. At Lion5 I write distributed services in Go. Before that I ran AWS infrastructure for BMW’s battery analytics platform.</p>
+        <p class="actions"><a class="button" href="#work">See my work</a><a class="text" href="#contact">Get in touch</a></p>
       </div>
-      <ul class="edu">
-        <li><b>University of Bamberg</b><span>M.Sc. International Software Systems and Science · 2022–2025</span></li>
-        <li><b>Visvesvaraya Technological University</b><span>B.E. Computer Science and Engineering · 2015–2019</span></li>
-      </ul>
+    </div>
+    <div class="stage" id="stage"><canvas aria-hidden="true"></canvas></div>
+    <p class="wrap hint"><span id="hint">Tap a service to take it down. Its messages find another way.</span> <output id="score"></output></p>
+  </section>
+
+  <div id="work" class="stack" aria-label="Work experience">
+    <article class="sheet coral">
+      <div class="wrap">
+        <div class="copy">
+          <p class="meta">Sep 2025 to present, Bamberg</p>
+          <h2>Lion5</h2>
+          <p class="role">Software Engineer, Go and distributed systems</p>
+          <ul>
+            <li>Build concurrent, high-throughput services in <b>Go</b> for edge and server infrastructure, with strict memory budgets, fault tolerance and zero runtime panics.</li>
+            <li>Designed telemetry and messaging pipelines that connect IoT devices over <b>HTTP, MQTT and OPC-UA</b> with deterministic, low-latency ingestion.</li>
+            <li>Automate validation workflows and integration tests in <b>Python and Bash</b>, following Clean Architecture.</li>
+            <li>Drive quality through <b>test-driven development</b> and set up zero-downtime releases.</li>
+          </ul>
+        </div>
+        <figure class="tests">
+          <div class="grid" id="tests" aria-hidden="true"></div>
+          <figcaption><strong>&gt;90%</strong> test coverage, sustained</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="sheet sky">
+      <div class="wrap">
+        <div class="copy">
+          <p class="meta">Jul 2023 to Jul 2025, Munich</p>
+          <h2>BMW Group</h2>
+          <p class="role">Software &amp; Cloud Engineer, working student</p>
+          <ul>
+            <li>Ran the <b>AWS</b> infrastructure behind the high-voltage battery analytics platform and moved its core workloads from EC2 to <b>ECS Fargate</b>.</li>
+            <li>Maintained modular <b>Terraform</b> for VPC, S3, ALB and IAM, with automated rollouts to every environment.</li>
+            <li>Built CI/CD in <b>GitHub Actions</b> with unit tests, <b>SonarQube</b> quality gates and <b>Checkov</b> checks on the infrastructure code.</li>
+            <li>Secured data access with <b>ALB OIDC</b> and least-privilege IAM, which removed static credentials.</li>
+          </ul>
+        </div>
+        <figure>
+          <svg viewBox="0 0 520 400" role="img" aria-label="An electric car sends data from the battery in its floor up to a cloud">
+            <g class="rise" fill="#10164a">
+              <circle cx="206" cy="250" r="9"/><rect x="243" y="241" width="18" height="18" rx="4"/><circle cx="300" cy="250" r="9"/>
+            </g>
+            <g class="cloud">
+              <path d="M172 128a46 46 0 0 1 6-91 68 68 0 0 1 128-9 52 52 0 0 1 64 50 26 26 0 0 1-4 50z" fill="#fff"/>
+              <path d="M172 128a46 46 0 0 1-45-38c70 22 170 22 242-12a26 26 0 0 1-3 50z" fill="#d9eeff"/>
+              <text x="252" y="88">ECS Fargate</text>
+            </g>
+            <path d="M0 362h520" stroke="#10164a" stroke-width="6" stroke-linecap="round"/>
+            <g class="car">
+              <path d="M40 322c-10-34 0-62 34-70l62-12c38-38 74-56 130-56 62 0 98 20 136 58 46 4 78 16 82 46 2 14 0 26-4 34z" fill="#2b44ff"/>
+              <path d="M40 322c-4-14-5-27-2-38h445c3 14 1 28-3 38z" fill="#1c2fc9"/>
+              <path d="M162 240c28-24 54-35 92-36v36z" fill="#d9eeff"/><path d="M270 204c44 1 70 12 100 36H270z" fill="#d9eeff"/>
+              <path d="M458 258c12 3 20 9 23 18h-27z" fill="#ffcd3f"/><path d="M39 274h20v-14c-10 2-17 7-20 14z" fill="#ff7d5c"/>
+              <g fill="#10164a"><rect x="150" y="288" width="220" height="42" rx="10"/></g>
+              <g class="cells" fill="#67e0b5"><rect x="158" y="296" width="28" height="26" rx="5"/><rect x="193" y="296" width="28" height="26" rx="5"/><rect x="228" y="296" width="28" height="26" rx="5"/><rect x="263" y="296" width="28" height="26" rx="5"/><rect x="298" y="296" width="28" height="26" rx="5"/><rect x="333" y="296" width="28" height="26" rx="5"/></g>
+            </g>
+            <g class="wheel"><circle cx="104" cy="322" r="38" fill="#10164a"/><circle cx="104" cy="322" r="20" fill="#fff"/><path d="M104 304v36M86 322h36" stroke="#10164a" stroke-width="5"/></g>
+            <g class="wheel"><circle cx="416" cy="322" r="38" fill="#10164a"/><circle cx="416" cy="322" r="20" fill="#fff"/><path d="M416 304v36M398 322h36" stroke="#10164a" stroke-width="5"/></g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <article class="sheet yellow">
+      <div class="wrap">
+        <div class="copy">
+          <p class="meta">Nov 2020 to Apr 2022, Bangalore</p>
+          <h2>Grant Thornton</h2>
+          <p class="role">Associate Consultant, backend software engineer</p>
+          <ul>
+            <li>Designed and delivered data services in <b>Java and Spring Boot</b> with Tesseract OCR that pull structured data out of tax documents.</li>
+            <li>Built REST APIs, asynchronous document queues and tuned <b>SQL</b> persistence, so regulatory data arrives consistently.</li>
+          </ul>
+        </div>
+        <figure class="ocr">
+          <svg viewBox="0 0 520 300" role="img" aria-label="A scanner beam reads a document and turns its lines into structured fields">
+            <path d="M40 20h140l50 50v210H40z" fill="#fff"/><path d="M180 20l50 50h-50z" fill="#f0b400"/>
+            <g fill="#10164a"><rect x="66" y="58" width="84" height="14" rx="7"/><rect x="66" y="104" width="138" height="10" rx="5"/><rect x="66" y="128" width="112" height="10" rx="5"/><rect x="66" y="168" width="138" height="10" rx="5"/><rect x="66" y="192" width="90" height="10" rx="5"/><rect x="66" y="232" width="124" height="10" rx="5"/></g>
+            <g class="beam"><rect x="22" y="30" width="226" height="8" rx="4" fill="#ff5a36"/></g>
+            <g class="fields">
+              <g><rect x="300" y="36" width="200" height="60" rx="16" fill="#10164a"/><circle cx="332" cy="66" r="12" fill="#ff7d5c"/><rect x="358" y="59" width="110" height="14" rx="7" fill="#fff"/></g>
+              <g><rect x="300" y="120" width="200" height="60" rx="16" fill="#10164a"/><rect x="320" y="138" width="24" height="24" rx="6" fill="#8ed1ff"/><rect x="358" y="143" width="84" height="14" rx="7" fill="#fff"/></g>
+              <g><rect x="300" y="204" width="200" height="60" rx="16" fill="#10164a"/><circle cx="332" cy="234" r="12" fill="#67e0b5"/><rect x="358" y="227" width="122" height="14" rx="7" fill="#fff"/></g>
+            </g>
+          </svg>
+          <figcaption><strong>40%</strong> shorter manual tax workflow cycles</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="sheet mint">
+      <div class="wrap">
+        <div class="copy">
+          <p class="meta">Jul 2019 to Nov 2020, Bangalore</p>
+          <h2>eeze.ai</h2>
+          <p class="role">Software Engineer, full-stack and backend</p>
+          <ul>
+            <li>Designed the <b>Document Hub</b>, one storage layer over bank infrastructure, cloud storage and SharePoint for automated lending.</li>
+            <li>Connected decision engines and identity checks through fault-tolerant <b>REST APIs</b>.</li>
+            <li>Built inspection screens in <b>TypeScript and Angular</b> with live status and batch document migration.</li>
+          </ul>
+        </div>
+        <figure>
+          <svg viewBox="0 0 520 400" role="img" aria-label="Document Hub connects a bank, cloud storage and SharePoint">
+            <g fill="none" stroke="#10164a" stroke-width="26" stroke-linecap="round"><path d="M110 200H390"/><path d="M390 78H300a50 50 0 0 0-50 50v144a50 50 0 0 0 50 50h90"/></g>
+            <g class="docs" fill="#fff"><rect x="-9" y="-11" width="18" height="22" rx="3"/><rect x="-9" y="-11" width="18" height="22" rx="3"/><rect x="-9" y="-11" width="18" height="22" rx="3"/></g>
+            <g class="hub"><rect x="20" y="118" width="164" height="164" rx="44" fill="#2b44ff"/><text x="102" y="194" fill="#fff">Document</text><text x="102" y="220" fill="#fff">Hub</text></g>
+            <g><rect x="352" y="20" width="150" height="112" rx="26" fill="#ffcd3f"/><path d="M427 34l36 18v8h-72v-8z" fill="#10164a"/><path d="M398 64v20M417 64v20M437 64v20M456 64v20M390 89h74" stroke="#10164a" stroke-width="6"/><text x="427" y="118">Bank</text></g>
+            <g><rect x="352" y="144" width="150" height="112" rx="26" fill="#fff"/><path d="M404 210a17 17 0 0 1 0-34 26 26 0 0 1 48-4 20 20 0 0 1 2 38z" fill="#4ba9ec"/><text x="427" y="240">Cloud</text></g>
+            <g><rect x="352" y="268" width="150" height="112" rx="26" fill="#ff7d5c"/><path d="M399 286h20l7 8h29v38h-56z" fill="#10164a"/><text x="427" y="364">SharePoint</text></g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+  </div>
+
+  <section class="sheet white" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl>
+        <div class="dot"><dt>Languages</dt><dd><span>Go</span> <span>Python</span> <span>Java</span> <span>TypeScript</span> <span>SQL</span> <span>Bash</span></dd></div>
+        <div class="square"><dt>Cloud and DevOps</dt><dd><span>AWS</span> <span>Terraform</span> <span>Docker</span> <span>GitHub Actions</span> <span>Linux</span> <small>ECS Fargate, Lambda, S3, IAM, VPC and CloudWatch on AWS</small></dd></div>
+        <div class="diamond"><dt>Distributed systems</dt><dd><span>gRPC</span> <span>MQTT</span> <span>REST</span> <span>OPC-UA</span> <span>Data ingestion</span> <small>Spark and MapReduce at concept level</small></dd></div>
+        <div class="leaf"><dt>Quality and security</dt><dd><span>TDD</span> <span>Clean Architecture</span> <span>SonarQube</span> <span>Checkov</span> <span>SOPS</span> <span>Vault</span> <small>pytest, Spring Boot, least-privilege IAM</small></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="contact" class="contact reveal">
-    <h2>Let's build something <em>reliable.</em></h2>
-    <a class="big" href="mailto:pavanrkadave@gmail.com">pavanrkadave@gmail.com <span>↗</span></a>
-    <div class="links mono">
-      <a href="https://github.com/pavanrkadave" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://linkedin.com/in/pavanhegde97" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <section class="sheet ink" id="education">
+    <div class="wrap">
+      <div class="thesis">
+        <div>
+          <h2>Cloud security that adapts itself</h2>
+          <p>For my master’s thesis, <b>Self-Adaptive Security in Cloud-Native Applications</b>, I researched automated policy enforcement and built Python prototypes that watch containers at runtime and contain zero-day attacks as they appear.</p>
+          <p class="meta">Sep 2024 to Mar 2025</p>
+        </div>
+        <div class="cluster" id="cluster" role="img" aria-label="A grid of containers. One turns red, gets isolated, and is replaced."></div>
+      </div>
+      <div class="degrees">
+        <div><h3>M.Sc. International Software Systems and Science</h3><p>University of Bamberg, Germany</p><p class="meta">2022 to 2025</p></div>
+        <div><h3>B.E. Computer Science and Engineering</h3><p>Visvesvaraya Technological University, Belagavi, India</p><p class="meta">2015 to 2019</p></div>
+      </div>
     </div>
+  </section>
+
+  <section class="sheet pink" id="contact">
+    <div class="wrap">
+      <h2>Let’s talk</h2>
+      <a class="mail" href="mailto:pavanrkadave@gmail.com">pavanrkadave<wbr>@gmail.com</a>
+      <p class="actions">
+        <button class="button" id="copy" type="button">Copy email</button>
+        <a class="text" href="https://github.com/pavanrkadave" rel="noopener">GitHub</a>
+        <a class="text" href="https://linkedin.com/in/pavanhegde97" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+    <div class="parade" id="parade" aria-hidden="true"></div>
+    <footer class="wrap">Pavan Hegde, Bamberg, Germany</footer>
   </section>
 </main>
 
-<footer class="mono">© <span id="yr"></span> Pavan Hegde · Bamberg, Germany</footer>
+<script src="network.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
