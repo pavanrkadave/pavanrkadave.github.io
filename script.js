@@ -5,9 +5,9 @@
   const $ = id => document.getElementById(id);
 
   const SHAPES = ['circle', 'square', 'diamond'];
-  const KINDS = ['coral', 'yellow', 'pink'].map((name, i) => ({ fill: colour(name), shape: SHAPES[i] }));
-  const PIPE = 32;
-  const MESSAGE = 23;
+  const KINDS = ['cobalt', 'soft', 'ink'].map((name, i) => ({ fill: colour(name), shape: SHAPES[i] }));
+  const PIPE = 2;
+  const MESSAGE = 15;
   const WARM_UP_SECONDS = 45;
 
   function startNetwork() {
@@ -21,7 +21,7 @@
     const place = (u, v) => portrait() ? [v, u] : [u, v];
 
     const network = createNetwork(size());
-    const sourceSize = () => Math.min(96, network.layout.breadth * 0.24);
+    const sourceSize = () => Math.min(76, network.layout.breadth * 0.2);
 
     const add = (tag, className, text) => {
       const el = document.createElement(tag);
@@ -57,7 +57,7 @@
       const between = layout.breadth / 3;
       sources.forEach((el, i) => moveTo(el, layout.source, layout.lane(i)));
       buttons.forEach((el, i) => moveTo(el, layout.service, layout.lane(i)));
-      moveTo(queueLabel, layout.queue - (portrait() ? 44 : 64), between);
+      moveTo(queueLabel, layout.queue - (portrait() ? 34 : 52), between);
       moveTo(storageLabel, layout.store - (portrait() ? 20 : 44), between);
       paint();
     }
@@ -91,18 +91,19 @@
     function paint() {
       const { layout, messages, tiles, services, stats } = network;
       pen.clearRect(0, 0, stage.clientWidth, stage.clientHeight);
-      const track = colour('cobalt-deep');
-      for (let i = 0; i < 3; i++) bar(layout.source, layout.store + PIPE, layout.lane(i), PIPE, track);
+  const track = colour('line');
+      for (let i = 0; i < 3; i++) bar(layout.source, layout.store, layout.lane(i), PIPE, track);
 
       const [sx, sy] = place(layout.store, 0);
       const [sw, sh] = place(layout.length - layout.store + 60, layout.breadth);
-      pen.fillStyle = track;
+      pen.fillStyle = colour('mist');
       pen.beginPath();
-      pen.roundRect(sx, sy, sw, sh, 32);
+      pen.roundRect(sx, sy, sw, sh, 24);
       pen.fill();
 
-      bar(layout.queue - 24, layout.queue + 24, layout.breadth / 2, layout.breadth - 24, colour('white'));
-      for (const t of tiles) shape(KINDS[t.kind], t.u, t.v, layout.tile - 7);
+      bar(layout.queue - 17, layout.queue + 17, layout.breadth / 2, layout.breadth - 24, track);
+      bar(layout.queue - 15.5, layout.queue + 15.5, layout.breadth / 2, layout.breadth - 27, colour('white'));
+      for (const t of tiles) shape(KINDS[t.kind], t.u, t.v, layout.tile * 0.52);
       for (const m of messages) if (m.state !== 'working') shape(KINDS[m.kind], m.u, m.v, MESSAGE);
       KINDS.forEach((kind, i) => shape(kind, layout.source, layout.lane(i), sourceSize()));
 
@@ -173,19 +174,13 @@
     const ATTACKED = { 8: '0s', 21: '-2.3s', 16: '-4.6s' };
     $('cluster').innerHTML = Array.from({ length: 24 }, (_, i) =>
       ATTACKED[i] ? `<i class="bad" style="--d:${ATTACKED[i]}"></i>` : '<i></i>').join('');
-
-    const fills = ['cobalt', 'coral', 'yellow', 'ink', 'mint', 'white'];
-    const radii = ['50%', '24%', '50% 0'];
-    const run = Array.from({ length: 12 }, (_, i) =>
-      `<i style="background:var(--${fills[i % 6]});border-radius:${radii[i % 3]}"></i>`).join('');
-    $('parade').innerHTML = run + run;
   }
 
   function playOnScreen() {
     const seen = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) target.classList.toggle('play', isIntersecting);
     });
-    document.querySelectorAll('figure svg, #tests, #cluster, #parade').forEach(el => seen.observe(el));
+    document.querySelectorAll('figure svg, #tests, #cluster').forEach(el => seen.observe(el));
   }
 
   function markCurrentSection() {
