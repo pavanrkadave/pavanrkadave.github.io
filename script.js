@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
 
   const SHAPES = ['circle', 'square', 'diamond'];
-  const KINDS = ['cobalt', 'soft', 'ink'].map((name, i) => ({ fill: colour(name), shape: SHAPES[i] }));
+  const KINDS = ['clay', 'soft', 'ink'].map((name, i) => ({ fill: colour(name), shape: SHAPES[i] }));
   const PIPE = 2;
   const MESSAGE = 15;
   const WARM_UP_SECONDS = 45;
@@ -183,6 +183,39 @@
     document.querySelectorAll('figure svg, #tests, #cluster').forEach(el => seen.observe(el));
   }
 
+  function drawTimeline() {
+    const HEAD_AT = 0.55;
+    const timeline = $('timeline');
+    const stops = [...timeline.querySelectorAll('.stop')];
+    const NODE_OFFSET = 21;
+    let nodes = [];
+    let queued = false;
+
+    const draw = () => {
+      queued = false;
+      const from = nodes[0];
+      const length = nodes.at(-1) - from;
+      const head = innerHeight * HEAD_AT - timeline.getBoundingClientRect().top - from;
+      const at = Math.max(0, Math.min(head, length));
+      timeline.style.setProperty('--at', at);
+      timeline.style.setProperty('--drawn', at / length);
+      stops.forEach((stop, i) => stop.classList.toggle('reached', nodes[i] - from <= at + 1));
+    };
+    const measure = () => {
+      nodes = stops.map(stop => stop.offsetTop + NODE_OFFSET);
+      timeline.style.setProperty('--from', `${nodes[0]}px`);
+      timeline.style.setProperty('--length', `${nodes.at(-1) - nodes[0]}px`);
+      draw();
+    };
+    const resized = new ResizeObserver(measure);
+    resized.observe(timeline);
+    addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(draw);
+    }, { passive: true });
+  }
+
   function markCurrentSection() {
     const links = [...document.querySelectorAll('nav a')];
     const current = new IntersectionObserver(entries => {
@@ -210,6 +243,7 @@
 
   fillIllustrations();
   playOnScreen();
+  drawTimeline();
   markCurrentSection();
   copyEmail();
   startNetwork();
